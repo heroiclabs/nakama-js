@@ -10,6 +10,7 @@ The format is based on [keep a changelog](http://keepachangelog.com/) and this p
 
 ### Fixed
 - Nakama: Fixed JWT decoding.
+- Nakama: Fixed a "window is not defined" error in Node.js when the socket heartbeat times out or verbose logging is on.
 - Satori: Fixed JWT decoding.
 
 ### [2.8.0]
