@@ -766,7 +766,7 @@ export class DefaultSocket implements Socket {
     }
 
     this.adapter.onMessage = (message: any) => {
-      if (this.verbose && window && window.console) {
+      if (this.verbose && typeof console !== "undefined") {
         console.log("Response: %o", JSON.stringify(message));
       }
 
@@ -813,14 +813,14 @@ export class DefaultSocket implements Socket {
         } else if (message.party) {
           this.onparty(<Party> message.party);
         } else {
-          if (this.verbose && window && window.console) {
+          if (this.verbose && typeof console !== "undefined") {
             console.log("Unrecognized message received: %o", message);
           }
         }
       } else {
         const executor = this.cIds[message.cid];
         if (!executor) {
-          if (this.verbose && window && window.console) {
+          if (this.verbose && typeof console !== "undefined") {
             console.error("No promise executor for message: %o", message);
           }
           return;
@@ -837,7 +837,7 @@ export class DefaultSocket implements Socket {
 
     return new Promise((resolve, reject) => {
       this.adapter.onOpen = (evt: Event) => {
-        if (this.verbose && window && window.console) {
+        if (this.verbose && typeof console !== "undefined") {
           console.log(evt);
         }
 
@@ -878,122 +878,122 @@ export class DefaultSocket implements Socket {
   }
 
   ondisconnect(evt: Event) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(evt);
     }
   }
 
   onerror(evt: Event) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(evt);
     }
   }
 
   onchannelmessage(channelMessage: ChannelMessage) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(channelMessage);
     }
   }
 
   onchannelpresence(channelPresence: ChannelPresenceEvent) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(channelPresence);
     }
   }
 
   onnotification(notification: Notification) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(notification);
     }
   }
 
   onmatchdata(matchData: MatchData) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(matchData);
     }
   }
 
   onmatchpresence(matchPresence: MatchPresenceEvent) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(matchPresence);
     }
   }
 
   onmatchmakerticket(matchmakerTicket: MatchmakerTicket) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(matchmakerTicket);
     }
   }
 
   onmatchmakermatched(matchmakerMatched: MatchmakerMatched) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(matchmakerMatched);
     }
   }
 
   onparty(party : Party) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(party);
     }
   }
 
   onpartyclose(close: PartyClose) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log("Party closed: " + close);
     }
   }
 
   onpartyjoinrequest(partyJoinRequest : PartyJoinRequest) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(partyJoinRequest);
     }
   }
 
   onpartydata(partyData: PartyData) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(partyData);
     }
   }
 
   onpartyleader(partyLeader: PartyLeader) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(partyLeader);
     }
   }
 
   onpartymatchmakerticket(partyMatched: PartyMatchmakerTicket) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(partyMatched);
     }
   }
 
 
   onpartypresence(partyPresence: PartyPresenceEvent) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(partyPresence);
     }
   }
 
   onstatuspresence(statusPresence: StatusPresenceEvent) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(statusPresence);
     }
   }
 
   onstreampresence(streamPresence: StreamPresenceEvent) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(streamPresence);
     }
   }
 
   onstreamdata(streamData: StreamData) {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log(streamData);
     }
   }
 
   onheartbeattimeout() {
-    if (this.verbose && window && window.console) {
+    if (this.verbose && typeof console !== "undefined") {
       console.log("Heartbeat timeout.");
     }
   }
@@ -1038,7 +1038,7 @@ export class DefaultSocket implements Socket {
         }
       }
 
-      if (this.verbose && window && window.console) {
+      if (this.verbose && typeof console !== "undefined") {
         const loggedMessage = { ...untypedMessage };
 
         if (loggedMessage.match_data_send && loggedMessage.match_data_send.data) {
@@ -1256,7 +1256,7 @@ export class DefaultSocket implements Socket {
         await this.send({ping: {}}, this._heartbeatTimeoutMs);
     } catch {
         if (this.adapter.isOpen()) {
-            if (window && window.console) {
+            if (typeof console !== "undefined") {
                 console.error("Server unreachable from heartbeat.");
             }
             this.onheartbeattimeout();
